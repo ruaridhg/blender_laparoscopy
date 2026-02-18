@@ -1,0 +1,14 @@
+services:
+  main_container:
+    image: blender_laparoscopy:latest
+    container_name: blender_laparoscopy_v0.0.1
+    build:
+      context: ..
+      # cache_from:
+      #   - blender_liver:latest
+      dockerfile: .devcontainer/Dockerfile
+      args:
+        USER: ${USER}
+    platform: linux/x86_64
+    volumes:
+      - ${PWD}/..:/home/${USER}/workspace
